@@ -1053,3 +1053,91 @@ displayCategories();
     updateReports();
 
 })();
+
+
+// ======================================
+// FINTRACK DASHBOARD
+// ======================================
+
+function displayDashboard() {
+
+    const balanceElement = document.getElementById("totalBalance");
+    const incomeElement = document.getElementById("totalIncome");
+    const expenseElement = document.getElementById("totalExpenses");
+    const recentTable = document.getElementById("dashboardRecentTransactions");
+
+    // Only run on dashboard.html
+    if (!balanceElement || !incomeElement || !expenseElement || !recentTable) {
+        return;
+    }
+
+    // Get the latest saved transactions
+    const savedTransactions = JSON.parse(
+        localStorage.getItem("fintrackTransactions")
+    ) || [];
+
+    // Calculate income and expenses
+    const totalIncome = savedTransactions
+        .filter(item => item.type === "income")
+        .reduce((total, item) => total + Number(item.amount), 0);
+
+    const totalExpenses = savedTransactions
+        .filter(item => item.type === "expense")
+        .reduce((total, item) => total + Number(item.amount), 0);
+
+    const totalBalance = totalIncome - totalExpenses;
+
+    // Format currency
+    function formatRM(amount) {
+        return "RM " + amount.toLocaleString("en-MY", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+    }
+
+    // Update summary cards
+    balanceElement.textContent = formatRM(totalBalance);
+    incomeElement.textContent = formatRM(totalIncome);
+    expenseElement.textContent = formatRM(totalExpenses);
+
+    // Sort transactions from newest to oldest
+    const recentTransactions = [...savedTransactions]
+        .sort((a, b) => new Date(b.date) - new Date(a.date))
+        .slice(0, 5);
+
+    // Display recent transactions
+    recentTable.innerHTML = "";
+
+    const emptyMessage = document.getElementById("dashboardEmptyMessage");
+
+    if (emptyMessage) {
+        emptyMessage.classList.toggle(
+            "d-none",
+            recentTransactions.length > 0
+        );
+    }
+
+    recentTransactions.forEach(item => {
+
+        const sign = item.type === "income" ? "+" : "-";
+        const amountClass = item.type === "income"
+            ? "text-success"
+            : "text-danger";
+
+        const row = document.createElement("tr");
+
+        row.innerHTML = `
+            <td>${escapeHTML(item.description)}</td>
+            <td>${escapeHTML(item.category)}</td>
+            <td>${escapeHTML(item.date)}</td>
+            <td class="${amountClass} fw-bold">
+                ${sign} ${formatRM(Number(item.amount))}
+            </td>
+        `;
+
+        recentTable.appendChild(row);
+    });
+}
+
+// Load dashboard information
+displayDashboard();

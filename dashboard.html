@@ -85,7 +85,7 @@
                 <div class="col-md-4">
                     <div class="card summary-card border-0 shadow-sm p-3">
                         <p class="text-secondary">Total Balance</p>
-                        <h3 class="fw-bold">RM 8,450.00</h3>
+                        <h3 class="fw-bold" id="totalBalance">RM 0.00</h3>
                         <span class="text-success">
                             <i class="fa-solid fa-wallet"></i> Available balance
                         </span>
@@ -95,7 +95,7 @@
                 <div class="col-md-4">
                     <div class="card summary-card border-0 shadow-sm p-3">
                         <p class="text-secondary">Total Income</p>
-                        <h3 class="fw-bold text-success">RM 5,500.00</h3>
+                        <h3 class="fw-bold text-success" id="totalIncome">RM 0.00</h3>
                         <span class="text-success">
                             <i class="fa-solid fa-arrow-up"></i> This month
                         </span>
@@ -105,7 +105,7 @@
                 <div class="col-md-4">
                     <div class="card summary-card border-0 shadow-sm p-3">
                         <p class="text-secondary">Total Expenses</p>
-                        <h3 class="fw-bold text-danger">RM 2,350.00</h3>
+                        <h3 class="fw-bold text-danger" id="totalExpenses">RM 0.00</h3>
                         <span class="text-danger">
                             <i class="fa-solid fa-arrow-down"></i> This month
                         </span>
@@ -132,30 +132,8 @@
                             </tr>
                         </thead>
 
-                        <tbody>
-
-                            <tr>
-                                <td>Monthly Salary</td>
-                                <td>Income</td>
-                                <td>01 Dec 2026</td>
-                                <td class="text-success">+ RM 5,500</td>
-                            </tr>
-
-                            <tr>
-                                <td>Groceries</td>
-                                <td>Food</td>
-                                <td>03 Dec 2026</td>
-                                <td class="text-danger">- RM 350</td>
-                            </tr>
-
-                            <tr>
-                                <td>Electricity Bill</td>
-                                <td>Bills</td>
-                                <td>04 Dec 2026</td>
-                                <td class="text-danger">- RM 180</td>
-                            </tr>
-
-                        </tbody>
+                        <tbody id="dashboardRecentTransactions">
+</tbody>
 
                     </table>
 
@@ -163,6 +141,10 @@
 
             </div>
 
+<p id="dashboardEmptyMessage"
+   class="text-secondary text-center d-none">
+   No transactions recorded yet.
+</p>
         </main>
 
     </div>
