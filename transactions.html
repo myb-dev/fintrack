@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FinTrack | Transactions</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div class="container-fluid">
+    <div class="row">
+
+        <!-- Sidebar -->
+        <aside class="col-md-3 col-lg-2 sidebar p-3">
+
+            <h4 class="text-white fw-bold mb-4">
+                <i class="fa-solid fa-wallet me-2"></i>FinTrack
+            </h4>
+
+            <nav class="nav flex-column">
+
+                <a href="dashboard.html" class="nav-link">
+                    <i class="fa-solid fa-chart-line me-2"></i> Dashboard
+                </a>
+
+                <a href="transactions.html" class="nav-link active">
+                    <i class="fa-solid fa-money-bill-transfer me-2"></i> Transactions
+                </a>
+
+              <a href="budgets.html" class="nav-link">
+    <i class="fa-solid fa-bullseye me-2"></i> Budgets
+</a>
+
+<a href="categories.html" class="nav-link">
+    <i class="fa-solid fa-tags me-2"></i> Categories
+</a>
+
+                <a href="#" class="nav-link">
+                    <i class="fa-solid fa-chart-pie me-2"></i> Reports
+                </a>
+
+                <a href="#" class="nav-link">
+                    <i class="fa-solid fa-user me-2"></i> Profile
+                </a>
+
+            </nav>
+
+            <button onclick="logout()" class="btn btn-outline-light w-100 mt-5">
+                <i class="fa-solid fa-right-from-bracket me-2"></i> Logout
+            </button>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="col-md-9 col-lg-10 p-4">
+
+            <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
+
+                <div>
+                    <h2 class="fw-bold">Transactions</h2>
+                    <p class="text-secondary">Manage your income and expenses.</p>
+                </div>
+
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#transactionModal" onclick="prepareAdd()">
+                    <i class="fa-solid fa-plus me-2"></i> Add Transaction
+                </button>
+
+            </div>
+
+            <!-- Search and Filter -->
+            <div class="card border-0 shadow-sm p-3 mb-4">
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <input type="text" id="searchInput" class="form-control"
+                               placeholder="Search transaction...">
+                    </div>
+
+                    <div class="col-md-4">
+                        <select id="typeFilter" class="form-select">
+                            <option value="all">All Transactions</option>
+                            <option value="income">Income</option>
+                            <option value="expense">Expenses</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-2">
+                        <button class="btn btn-outline-secondary w-100" onclick="resetFilters()">
+                            Reset
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Transaction Table -->
+            <div class="card border-0 shadow-sm p-4">
+
+                <h5 class="fw-bold mb-3">Transaction Records</h5>
+
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle">
+
+                        <thead>
+                            <tr>
+                                <th>Description</th>
+                                <th>Category</th>
+                                <th>Date</th>
+                                <th>Type</th>
+                                <th>Amount</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="transactionTable"></tbody>
+
+                    </table>
+
+                </div>
+
+                <p id="emptyMessage" class="text-secondary text-center d-none">
+                    No transactions found.
+                </p>
+
+            </div>
+
+        </main>
+
+    </div>
+</div>
+
+<!-- Add/Edit Transaction Modal -->
+<div class="modal fade" id="transactionModal" tabindex="-1">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalTitle">Add Transaction</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+
+                <form id="transactionForm">
+
+                    <input type="hidden" id="editId">
+
+                    <div class="mb-3">
+                        <label class="form-label">Description</label>
+                        <input type="text" id="description" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Category</label>
+                        <select id="category" class="form-select" required>
+                            <option value="">Select category</option>
+                            <option>Salary</option>
+                            <option>Food</option>
+                            <option>Transport</option>
+                            <option>Shopping</option>
+                            <option>Bills</option>
+                            <option>Entertainment</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Date</label>
+                        <input type="date" id="date" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Type</label>
+                        <select id="type" class="form-select" required>
+                            <option value="income">Income</option>
+                            <option value="expense">Expense</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Amount (RM)</label>
+                        <input type="number" id="amount" class="form-control"
+                               min="0.01" step="0.01" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">
+                        Save Transaction
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/script.js"></script>
+
+</body>
+</html>

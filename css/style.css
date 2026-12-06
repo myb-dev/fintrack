@@ -1,0 +1,88 @@
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #f1f5f9;
+    color: #142d4e;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 420px;
+    border-radius: 16px;
+}
+
+.brand-icon {
+    width: 65px;
+    height: 65px;
+    background: #2563eb;
+    color: white;
+    border-radius: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+}
+
+.form-control {
+    padding: 12px;
+    border-radius: 8px;
+}
+
+.btn-primary {
+    background-color: #2563eb;
+    border-color: #2563eb;
+    border-radius: 8px;
+}
+
+.btn-primary:hover {
+    background-color: #1d4ed8;
+}
+
+/* Dashboard Sidebar */
+
+.sidebar {
+    background-color: #142d4e;
+    min-height: 100vh;
+}
+
+.sidebar .nav-link {
+    color: #cbd5e1;
+    padding: 12px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+}
+
+.sidebar .nav-link:hover,
+.sidebar .nav-link.active {
+    background-color: #2563eb;
+    color: white;
+}
+
+/* Dashboard Cards */
+
+.summary-card {
+    border-radius: 12px;
+    min-height: 150px;
+}
+
+.summary-card h3 {
+    font-size: 26px;
+}
+
+/* Responsive Sidebar */
+
+@media (max-width: 767px) {
+    .sidebar {
+        min-height: auto;
+    }
+
+    .sidebar .nav {
+        flex-direction: row !important;
+        flex-wrap: wrap;
+    }
+
+    .sidebar .nav-link {
+        font-size: 13px;
+        margin-right: 5px;
+    }
+}
